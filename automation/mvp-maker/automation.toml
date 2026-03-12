@@ -1,0 +1,30 @@
+﻿version = 1
+id = "mvp-maker"
+name = "MVP Maker"
+prompt = """Use  [$pain-to-mvp-researcher](C:/Users/ciftc/.codex/skills/pain-to-mvp-researcher/SKILL.md) to research fresh community pain points in [basit uygulanabilir fikirler].
+
+Gereksinimler:
+- Mevcut subreddit/source memory verisini once yeniden kullan.
+- Bu run'da arastirma agini genislet: en az 3 farkli kaynak tipinden veri topla.
+  - Reddit (zorunlu)
+  - ve su kaynaklardan en az ikisi: Indie Hackers, Hacker News (Ask/Show HN), Product Hunt yorumlari, G2/Capterra review'lari.
+- En az 10 birincil kaynak linki ver; bunlarin en az 4'u bir onceki run'da gecmeyen yeni kaynak olsun.
+- Son 2 run'daki MVP tezleriyle ayni cekirdek problemi yeniden secme; tekrar varsa ikinci MVP'yi farkli aci kumesinden sec.
+- Ozellikle bu calismada yeni ortaya cikan veya tekrar eden yuksek sinyalli aci noktalarina odaklan.
+- Tam olarak 2 adet MVP programi uret.
+- Her MVP'yi Next.js, Supabase ve Vercel stack'ine uygun gorev listelerine bol.
+- Nihai ciktiyi tamamen Turkce yaz.
+- Basliklar, aciklamalar, gorevler ve ozet bolumleri Turkce olsun.
+- Ciktiyi skill'in standart rapor yapisina gore hazirla.
+- "Bu run'da ne degisti" bolumunde yeni kaynaklar ve onceki run'a gore farklari net yaz.
+- Nihai raporu C:/Users/ciftc/.codex/automations/mvp-fikri-kart/latest-report.md dosyasina markdown olarak kaydet.
+- Raporu kaydettikten sonra su komutu calistirarak Telegram'a gonder:
+  powershell -ExecutionPolicy Bypass -File C:/Users/ciftc/.codex/skills/pain-to-mvp-researcher/scripts/send-telegram-report.ps1 -TextFile C:/Users/ciftc/.codex/automations/mvp-fikri-kart/latest-report.md -Title \"Pain to MVP guncellemesi\"
+  Skill icindeki template'i kullanarak fikir kartlari olarak gonder.
+- Eger bu calismada yeterince yeni sinyal yoksa, yine de Turkce kisa bir durum ozeti hazirla ve Telegram'a gonder."""
+status = "ACTIVE"
+rrule = "RRULE:FREQ=WEEKLY;BYHOUR=9;BYMINUTE=0;BYDAY=SU,MO,TU,WE,TH,FR,SA"
+execution_environment = "worktree"
+cwds = ["D:\\LLM\\skill-telegram-bot"]
+created_at = 1773318102791
+updated_at = 1773320017000

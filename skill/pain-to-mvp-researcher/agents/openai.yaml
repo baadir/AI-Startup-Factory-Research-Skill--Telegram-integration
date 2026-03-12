@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pain To MVP Researcher"
+  short_description: "Turn community pain into two buildable MVPs"
+  default_prompt: "Use $pain-to-mvp-researcher to research community pain points, keep source memory current, and produce two MVP programs with task breakdowns."

@@ -1,41 +1,111 @@
-# Skill Telegram Bot
+﻿# AI Startup Factory Research Skill + Telegram Integration
 
-Webhook-based Telegram bot that turns incoming Telegram messages into `pain-to-mvp-researcher` runs and sends the finished report back to the same chat.
+Bu repo, `pain-to-mvp-researcher` skill'i ile Telegram rapor gonderimini birlikte calistirmak icin hazirlanmistir.
 
-## What it does
+## Icerik
 
-- accepts Telegram webhook updates on `/telegram/webhook`
-- maps free-text Telegram messages to a research run
-- loads the local skill instructions from `C:\Users\ciftc\.codex\skills\pain-to-mvp-researcher`
-- uses the OpenAI Responses API to execute the workflow
-- saves each finished report under `reports/`
-- supports direct subreddit memory commands through the existing PowerShell script
+- `skill/pain-to-mvp-researcher/`:
+  - Skill tanimi (`SKILL.md`)
+  - Kaynaklar (`references/`)
+  - Scriptler (`scripts/`)
+  - Subreddit/source memory (`assets/subreddits/`)
+- `automation/mvp-maker/`:
+  - Otomasyon tanimi (`automation.toml`)
+  - Otomasyon memory (`memory.md`)
+- `examples/`:
+  - Ornek rapor ciktisi dosyalari
+- `src/`:
+  - Telegram webhook ve bot entegrasyonu kodu
 
-## Supported Telegram commands
+## Ne ise yarar?
 
-- `/research <topic>`
-- `/liked <subreddit> [notes]`
-- `/disliked <subreddit> [notes]`
-- `/candidate <subreddit> [notes]`
-- `/sources`
-- `/help`
+- Internet kaynaklarindan (Reddit, HN, Product Hunt, Indie Hackers vb.) pain sinyali toplar.
+- Pain'leri filtreler ve kumeler.
+- Top 2 MVP fikri uretir.
+- Next.js + Supabase + Vercel uyumlu gorev plani cikarir.
+- Raporu Telegram'a karar kartlari formatinda gonderebilir.
 
-Any non-command text is treated as a research request.
+## Kurulum
 
-## Setup
+1. Bagimliliklari kur:
 
-1. Copy `.env.example` to `.env`.
-2. Fill in:
-   - `OPENAI_API_KEY`
-   - `TELEGRAM_BOT_TOKEN`
-   - `TELEGRAM_WEBHOOK_SECRET`
-   - `PUBLIC_BASE_URL`
-3. Install dependencies with `npm install`.
-4. Start the server with `npm start`.
-5. Register the webhook with `node src/register-webhook.js`.
+```bash
+npm install
+```
 
-## Notes
+2. Ortam degiskenlerini ayarla:
 
-- `PUBLIC_BASE_URL` must be an HTTPS URL reachable by Telegram.
-- The bot uses the local skill files directly, so the machine running this service must also have the skill installed at `SKILL_ROOT`.
-- Research runs are serialized per chat to avoid overlapping long-running jobs.
+- `.env.example` dosyasini `.env` olarak kopyala.
+- Asagidaki alanlari doldur:
+  - `OPENAI_API_KEY`
+  - `TELEGRAM_BOT_TOKEN`
+  - `TELEGRAM_WEBHOOK_SECRET`
+  - `PUBLIC_BASE_URL`
+  - (opsiyonel) `TELEGRAM_CHAT_ID` veya `TELEGRAM_USER_ID`
+
+3. Botu baslat:
+
+```bash
+npm start
+```
+
+4. Telegram webhook kaydi yap:
+
+```bash
+node src/register-webhook.js
+```
+
+## Skill Kullanimi
+
+Skill dosyasi:
+
+- `skill/pain-to-mvp-researcher/SKILL.md`
+
+Tipik kullanim:
+
+- Pain arastirmasi calistir
+- 2 MVP fikri + gorev plani uret
+- Raporu markdown olarak kaydet
+- Telegram'a gonder
+
+Subreddit/source memory guncelleme:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\skill\pain-to-mvp-researcher\scripts\update-subreddit-state.ps1 -SkillRoot .\skill\pain-to-mvp-researcher -Subreddit smallbusiness -State liked -Notes "High signal"
+```
+
+## Automation Kullanimi
+
+Otomasyon dosyasi:
+
+- `automation/mvp-maker/automation.toml`
+
+Bu otomasyon:
+
+- once source memory'yi yeniden kullanir
+- yeni/yuksek sinyalli pain'lere odaklanir
+- tam 2 MVP uretir
+- raporu markdown olarak kaydeder
+- Telegram'a gonderir
+
+Cikti yolu (varsayilan):
+
+- `C:/Users/ciftc/.codex/automations/mvp-fikri-kart/latest-report.md`
+
+## Telegram Rapor Gonderimi
+
+Dogrudan rapor gondermek icin:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\skill\pain-to-mvp-researcher\scripts\send-telegram-report.ps1 -TextFile C:\Users\ciftc\.codex\automations\mvp-fikri-kart\latest-report.md -Title "Pain to MVP guncellemesi"
+```
+
+## Ornek Ciktilar
+
+- `examples/pain-to-mvp-latest-report-example.md`
+- `examples/pain-to-mvp-skill-report-example.md`
+
+## Notlar
+
+- Skill icindeki `.env` gibi gizli dosyalar repoya dahil edilmemelidir.
+- Public repo oldugu icin token ve chat id gibi gizli bilgiler sadece local `.env` uzerinden yonetilmelidir.
