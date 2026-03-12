@@ -110,9 +110,23 @@ Also gate for:
 - 2-6 week MVP feasibility
 - fit for Next.js + Supabase + Vercel
 - anti-repetition versus previous run themes
+- anti-parallel check versus previous run MVP theses
 
 Pick:
 - Top Ideas: exactly 2
+
+Hard anti-duplicate rules:
+- Read previous run context before final selection (automation memory and previous report if available).
+- Treat an idea as parallel if core pain + target user + wedge are substantially the same as any MVP from the previous run.
+- If an idea is parallel, reject it and do not include it in Top Ideas.
+- Continue research and idea generation loops until two non-parallel ideas are found.
+- Expand source search scope before retrying:
+  - add at least one new source type not used in the immediately previous run, or
+  - add at least 5 new primary links from different communities.
+- If two non-parallel ideas still cannot be found after 3 expansion loops, do not force fake novelty:
+  - output a short Turkish status report,
+  - list rejected parallel ideas and reasons,
+  - send that status report to Telegram when delivery is requested.
 
 ### 7) PRD Generator
 
@@ -179,11 +193,12 @@ Minimum sections:
 4. Validated pain points summary
 5. Pain clusters
 6. Raw product ideas summary
-7. Top idea 1 / MVP 1
-8. MVP 1 tasks
-9. Top idea 2 / MVP 2
-10. MVP 2 tasks
-11. Sources to keep, avoid, or test next
+7. Rejected parallel ideas and rejection reasons
+8. Top idea 1 / MVP 1
+9. MVP 1 tasks
+10. Top idea 2 / MVP 2
+11. MVP 2 tasks
+12. Sources to keep, avoid, or test next
 
 When the output is meant for Telegram:
 

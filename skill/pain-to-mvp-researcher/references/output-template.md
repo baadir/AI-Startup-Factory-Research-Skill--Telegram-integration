@@ -91,7 +91,16 @@ Her kume icin:
 - fikir basina 1 satir tez
 - en guclu sinyalin dayandigi kaynak notu
 
-## 8. MVP 1
+## 8. Reddedilen paralel fikirler
+
+- onceki run ile paralel oldugu icin elenen fikirler
+- her fikir icin red nedeni:
+  - ayni cekirdek aci mi?
+  - ayni hedef kullanici mi?
+  - ayni urun wedge'i mi?
+- bu redlerden sonra arastirma nasil genisletildi?
+
+## 9. MVP 1
 
 - tez
 - hedef kullanici
@@ -104,7 +113,7 @@ Her kume icin:
 - gelir yonu
 - neden Next.js + Supabase + Vercel ile hizli cikabilir
 
-## 9. MVP 1 gorev plani
+## 10. MVP 1 gorev plani
 
 Gorevleri tablo yerine kisa fazlar halinde yaz:
 
@@ -122,21 +131,21 @@ Gorevleri tablo yerine kisa fazlar halinde yaz:
   - bagimlilik
   - bitti tanimi
 
-## 10. MVP 2
+## 11. MVP 2
 
 MVP 1 ile ayni alanlari kullan.
 
-## 11. MVP 2 gorev plani
+## 12. MVP 2 gorev plani
 
 MVP 1 gorev plani ile ayni yapiyi kullan.
 
-## 12. Sonraki kaynak aksiyonlari
+## 13. Sonraki kaynak aksiyonlari
 
 - kullanmaya devam et
 - kacin
 - daha sonra test et
 
-## 13. Kapanis
+## 14. Kapanis
 
 - en guclu firsat hangisi
 - bir sonraki calismada neye bakilmali
